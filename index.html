@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaporBuild - Launch Velocity</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Extreme High Contrast Theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #22293f; /* True Black Background */
+            color: #f0f0f0; /* Near-White Text */
+        }
+        /* Neon Accent Color - Sharp Indigo/Blue */
+        .bg-accent {
+            background-color: #6366f1; /* indigo-500 */
+        }
+        .text-accent {
+            color: #6366f1; /* indigo-500 */
+        }
+        /* Dark Gray background for cards/sections - Minimalist Contrast */
+        .bg-secondary {
+            background-color: #0d0d0d; 
+        }
+
+        /* --- Fluid Background Shapes (The "Vapor" Effect) --- */
+        #hero-section {
+            position: relative;
+            z-index: 10;
+        }
+
+        .shape-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1; 
+            pointer-events: none;
+        }
+
+        .fluid-shape {
+            position: absolute;
+            border-radius: 50%; 
+            opacity: 0.8; /* High opacity for defined glow */
+            filter: blur(150px); /* Increased blur */
+            animation: fluidMove 25s infinite ease-in-out;
+        }
+
+        /* Shape 1: Primary Neon Blue Glow - Increased size and range for global ambiance */
+        .shape-1 {
+            width: 800px; 
+            height: 800px; 
+            background: rgba(99, 102, 241, 0.5); /* Indigo 500 */
+            top: -250px; 
+            left: -300px; 
+            animation-duration: 25s;
+        }
+
+        /* Shape 2: Secondary Magenta/Purple Glow - Increased size and range for global ambiance */
+        .shape-2 {
+            width: 700px; 
+            height: 700px; 
+            background: rgba(236, 72, 153, 0.45); /* Pink 500 */
+            bottom: -300px; 
+            right: -300px; 
+            transform: rotate(-30deg);
+            border-radius: 60% 40% 50% 50% / 50% 50% 50% 50%;
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+
+        @keyframes fluidMove {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, -40px) scale(1.05) rotate(10deg); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* Floating Card Specific Styles */
+        .floating-card {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05); /* Tighter, darker shadow */
+        }
+        .tab-button.active {
+            background-color: #6366f1;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5); /* Glow effect */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navigation -->
+    <header id="home" class="sticky top-0 z-50 bg-[#000000] bg-opacity-90 backdrop-blur-sm border-b border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo (VaporBuild) -->
+            <div class="flex items-center space-x-1">
+                <div class="w-6 h-6 rounded-full bg-accent animate-pulse"></div>
+                <span class="text-sm font-extrabold tracking-widest text-white">VAPORBUILD</span>
+            </div>
+
+            <!-- Desktop Navigation (Reduced Font) -->
+            <nav class="hidden md:flex items-center space-x-4 text-xs font-medium uppercase tracking-wider">
+                <a href="#process" class="hover:text-accent transition duration-150">Process</a>
+                <a href="#about" class="hover:text-accent transition duration-150">Team</a>
+                <a href="#contact" class="px-3 py-1.5 rounded-lg bg-accent text-white hover:bg-indigo-600 transition duration-150 shadow-lg text-xs">Get Started</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-1 rounded-lg hover:bg-gray-900 transition duration-150" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-5 h-5 text-white"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer (Hidden by Default) - Simpler Implementation -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-0 left-0 w-full bg-[#000000] z-40 p-4 border-b border-gray-800">
+            <nav class="flex flex-col space-y-2 text-sm font-medium">
+                <a href="#process" class="py-1 hover:text-accent" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Process</a>
+                <a href="#about" class="py-1 hover:text-accent" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Team</a>
+                <a href="#contact" class="mt-2 px-3 py-2 text-center rounded-lg bg-accent text-white" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section (Minimized) -->
+        <section id="hero-section" class="max-w-7xl mx-auto px-4 pt-10 pb-16 text-white min-h-[50vh] flex items-center">
+            
+            <!-- Fluid Background Shapes Container (Provides ambient glow) -->
+            <div class="shape-container">
+                <div class="fluid-shape shape-1"></div>
+                <div class="fluid-shape shape-2"></div>
+            </div>
+
+            <!-- Content Grid (Text Left, Card Right) 
+                 Added max-w-5xl mx-auto to constrain the grid width and center the content, 
+                 pulling the card closer to the text on large screens.
+            -->
+            <div class="relative z-10 grid md:grid-cols-2 gap-6 items-start w-full max-w-5xl mx-auto">
+                <!-- Left Column: Title and CTA -->
+                <div class="md:text-left text-center pt-8">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-4 text-white">
+                        Launch Your Ideas, Now.
+                    </h1>
+                    <p class="text-sm max-w-lg md:max-w-full mx-auto mb-6 text-gray-400">
+                        Full-stack velocity to deploy high-quality MVPs instantly.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-3">
+                        <a href="#contact" class="px-4 py-2 rounded-xl bg-accent text-white text-sm font-semibold shadow-lg hover:bg-indigo-600 transition duration-300">Get Started</a>
+                        <a href="#process" class="px-4 py-2 rounded-xl border border-gray-800 bg-transparent text-gray-300 text-sm font-semibold hover:bg-gray-900 transition duration-300">Learn</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Floating Card Component (Minimized) -->
+                <div class="flex justify-center md:justify-end mt-8 md:mt-0">
+                    <div class="floating-card w-full max-w-xs p-4 bg-secondary rounded-xl text-gray-100 relative border border-gray-900">
+                        <!-- Neon Accent Icon -->
+                        <div class="absolute -top-3 -right-3 w-6 h-6 flex items-center justify-center rounded-full bg-accent shadow-xl shadow-indigo-500/50">
+                             <i data-lucide="zap" class="w-3 h-3 text-white"></i>
+                        </div>
+                        
+                        <h3 class="text-sm font-bold mb-4">Project: Full Stack MVP</h3>
+
+                        <!-- Tab Navigation (Smaller) -->
+                        <div class="flex space-x-1 p-0.5 bg-gray-900 rounded-lg mb-5 text-xs font-medium">
+                            <button id="tab-design" class="tab-button active flex-1 px-3 py-1 rounded-md transition duration-150 text-gray-400">Design</button>
+                            <button id="tab-code" class="tab-button flex-1 px-3 py-1 rounded-md transition duration-150 text-gray-400">Code</button>
+                            <button id="tab-text" class="tab-button flex-1 px-3 py-1 rounded-md transition duration-150 text-gray-400">Deploy</button>
+                        </div>
+
+                        <!-- Invite Team Section (Minimized) -->
+                        <div class="p-3 rounded-lg border border-gray-800 mb-4 bg-gray-900">
+                            <p class="text-[10px] font-semibold uppercase text-gray-500 mb-2">Invite Collaborator</p>
+                            <div class="flex space-x-1">
+                                <input type="email" placeholder="Email address" class="flex-1 p-1.5 border border-gray-700 bg-gray-800 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-accent">
+                                <button class="px-3 py-1.5 rounded-md bg-accent text-white hover:bg-indigo-600 transition duration-150">
+                                    <i data-lucide="user-plus" class="w-3 h-3"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Team Members (Minimized) -->
+                        <p class="text-[10px] font-semibold uppercase text-gray-500 mb-2">Lead Team</p>
+                        <div class="space-y-2">
+                            <!-- Team Member 1 -->
+                            <div class="flex items-center space-x-2">
+                                <img src="https://placehold.co/32x32/1f2937/d1d5db?text=JL" alt="Janu Lingeswaran" class="w-8 h-8 rounded-full object-cover">
+                                <span class="font-medium text-xs">Eden Kurt</span>
+                            </div>
+                            <!-- Team Member 2 -->
+                            <div class="flex items-center space-x-2">
+                                <img src="https://placehold.co/32x32/1f2937/d1d5db?text=PK" alt="Philipp Kant" class="w-8 h-8 rounded-full object-cover">
+                                <span class="font-medium text-xs">Adebiyi Jacob</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Section Divider (Catchy New Text with Writeup) -->
+        <section class="max-w-7xl mx-auto px-4 py-12 text-center text-white border-t border-gray-900">
+            <h2 class="text-3xl font-extrabold tracking-tight text-accent mb-2">Velocity in Code.</h2>
+            <p class="text-sm text-gray-400 max-w-2xl mx-auto">
+                We eliminate the drag from traditional development, channeling pure focus into production-ready features. Get to market before your competition even finishes planning.
+            </p>
+        </section>
+
+        <!-- 3. Features Section (Minimized) -->
+        <section class="max-w-7xl mx-auto px-4 py-16 bg-secondary rounded-2xl shadow-xl mb-16 border border-gray-900">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-white mb-3">Instant Realization.</h2>
+                <p class="text-base text-gray-400">High-quality, agile product, ready-to-launch efficiently.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+                <!-- Feature 1 (Minimized) -->
+                <div class="flex flex-col p-5 rounded-xl bg-gray-900 border border-gray-800">
+                    <i data-lucide="calendar-check" class="w-8 h-8 text-accent mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-white">Sprint-Ready.</h3>
+                    <p class="text-sm text-gray-400">Disciplined, rapid development for low risk and high flexibility.</p>
+                </div>
+                <!-- Feature 2 (Minimized) -->
+                <div class="flex flex-col p-5 rounded-xl bg-gray-900 border border-gray-800">
+                    <i data-lucide="rocket" class="w-8 h-8 text-accent mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-white">Deploy in Days.</h3>
+                    <p class="text-sm text-gray-400">Lean architecture and core functionality for quick deployment.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Our Flow Section (Icons and New Titles) -->
+        <section id="process" class="max-w-7xl mx-auto px-4 py-16">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-white mb-3">The Build Cycle</h2>
+                <p class="text-base text-gray-400">Clear, structured, and speedy steps to your MVP.</p>
+            </div>
+
+            <!-- Process Grid (Reduced Spacing) -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Step 1: Define & Blueprint -->
+                <div class="flex flex-col items-start p-5 rounded-xl border border-gray-900 bg-secondary shadow-lg">
+                    <i data-lucide="compass" class="w-6 h-6 text-accent mb-2"></i>
+                    <h4 class="text-lg font-bold mb-1 text-white">Define & Blueprint</h4>
+                    <p class="text-xs text-gray-500">Align vision, scope, and strategic roadmap.</p>
+                </div>
+                <!-- Step 2: Interface Architecture -->
+                <div class="flex flex-col items-start p-5 rounded-xl border border-gray-900 bg-secondary shadow-lg">
+                    <i data-lucide="layout-grid" class="w-6 h-6 text-accent mb-2"></i>
+                    <h4 class="text-lg font-bold mb-1 text-white">Interface Architecture</h4>
+                    <p class="text-xs text-gray-500">Design flows, UI/UX, and system mapping.</p>
+                </div>
+                <!-- Step 3: Agile Execution -->
+                <div class="flex flex-col items-start p-5 rounded-xl border border-gray-900 bg-secondary shadow-lg">
+                    <i data-lucide="code" class="w-6 h-6 text-accent mb-2"></i>
+                    <h4 class="text-lg font-bold mb-1 text-white">Agile Execution</h4>
+                    <p class="text-xs text-gray-500">Rapid core development in focused sprints.</p>
+                </div>
+                <!-- Step 4: Validation -->
+                <div class="flex flex-col items-start p-5 rounded-xl border border-gray-900 bg-secondary shadow-lg">
+                    <i data-lucide="check-circle" class="w-6 h-6 text-accent mb-2"></i>
+                    <h4 class="text-lg font-bold mb-1 text-white">Validation</h4>
+                    <p class="text-xs text-gray-500">Rigorous quality checks and bug resolution.</p>
+                </div>
+                <!-- Step 5: Launch Velocity -->
+                <div class="flex flex-col items-start p-5 rounded-xl border border-gray-900 bg-secondary shadow-lg">
+                    <i data-lucide="zap" class="w-6 h-6 text-accent mb-2"></i>
+                    <h4 class="text-lg font-bold mb-1 text-white">Launch Velocity</h4>
+                    <p class="text-xs text-gray-500">Secure, immediate production deployment.</p>
+                </div>
+                <!-- Step 6: Feedback Loop -->
+                <div class="flex flex-col items-start p-5 rounded-xl border border-gray-900 bg-secondary shadow-lg">
+                    <i data-lucide="refresh-cw" class="w-6 h-6 text-accent mb-2"></i>
+                    <h4 class="text-lg font-bold mb-1 text-white">Feedback Loop</h4>
+                    <p class="text-xs text-gray-500">Gather user data and plan enhancements.</p>
+                </div>
+            </div>
+
+            <!-- Secondary CTA (Minimized) -->
+            <div class="text-center mt-12">
+                <a href="#contact" class="px-6 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold shadow-xl hover:bg-indigo-600 transition duration-300">Start Your Build Now</a>
+            </div>
+        </section>
+
+        <!-- 5. Team Section (Minimized) -->
+        <section id="about" class="max-w-7xl mx-auto px-4 py-16">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-white mb-3">The Architects</h2>
+                <p class="text-base text-gray-400">A focused team of expert developers and designers.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Team Member 1 -->
+                <div class="flex flex-col items-center text-center p-6 bg-secondary rounded-xl shadow-lg border border-gray-900">
+                    <img src="https://placehold.co/80x80/1f2937/d1d5db?text=JL" alt="Janu Lingeswaran" class="w-20 h-20 rounded-full mb-3 object-cover border-2 border-accent">
+                    <h4 class="text-lg font-bold text-white">Eden Kurt</h4>
+                    <p class="text-xs font-semibold text-accent">Product & Engineer</p>
+                    <p class="text-xs text-gray-400 mt-2">Founder. Excels in strategy and engineering execution.</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="flex flex-col items-center text-center p-6 bg-secondary rounded-xl shadow-lg border border-gray-900">
+                    <img src="https://placehold.co/80x80/1f2937/d1d5db?text=PK" alt="Philipp Kant" class="w-20 h-20 rounded-full mb-3 object-cover border-2 border-accent">
+                    <h4 class="text-lg font-bold text-white">Adebiyi Jacob</h4>
+                    <p class="text-xs font-semibold text-accent">UI/UX Lead</p>
+                    <p class="text-xs text-gray-400 mt-2">Expert in interface design and front-end development.</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="flex flex-col items-center text-center p-6 bg-secondary rounded-xl shadow-lg border border-gray-900">
+                    <img src="https://placehold.co/80x80/1f2937/d1d5db?text=CS" alt="Christian Schumacher" class="w-20 h-20 rounded-full mb-3 object-cover border-2 border-accent">
+                    <h4 class="text-lg font-bold text-white">Emmanuel Daiz</h4>
+                    <p class="text-xs font-semibold text-accent">AI/ML Specialist</p>
+                    <p class="text-xs text-gray-400 mt-2">Deep expertise in AI, aligning tech with market needs.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer and Final CTA (Minimized) -->
+    <footer id="contact" class="bg-secondary text-white py-12 mt-16 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Final CTA Block (Separated) -->
+            <div class="text-center pb-8">
+                <h2 class="text-xl font-extrabold mb-3">Ready to Scale?</h2>
+                <p class="text-sm text-gray-400 max-w-xl mx-auto mb-6">High-impact MVPs, zero delay. Transform your vision today.</p>
+                <a href="#" class="px-5 py-2 rounded-xl bg-accent text-white text-sm font-semibold shadow-xl hover:bg-indigo-600 transition inline-block">Start Building!</a>
+            </div>
+
+            <!-- Footer Links and Newsletter Grid -->
+            <div class="grid md:grid-cols-2 gap-6 pt-6 border-t border-gray-900">
+                <!-- Column 1: Links & Copyright -->
+                <div class="flex flex-col justify-between space-y-4 md:space-y-0">
+                    <div class="flex space-x-4 text-xs font-medium text-gray-400">
+                        <a href="#home" class="hover:text-accent transition">Home</a>
+                        <a href="#" class="hover:text-accent transition">Privacy</a>
+                        <a href="#" class="hover:text-accent transition">Terms</a>
+                        <a href="#" class="hover:text-accent transition">Legal</a>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-4 md:mt-0">© 2024 VAPORBUILD. All rights reserved.</p>
+                    <p class="text-xs text-gray-600 mt-4 md:mt-0">Designed by Daiz.</p>
+                </div>
+
+                <!-- Column 2: Newsletter Subscription (Minimized) -->
+                <div class="flex flex-col items-start md:items-end">
+                    <p class="text-xs text-gray-400 mb-2">Stay sharp. Get insights.</p>
+                    <form class="flex w-full max-w-sm">
+                        <input type="email" placeholder="Email for insights" class="px-3 py-1.5 rounded-l-lg text-xs text-gray-800 focus:outline-none focus:ring-1 focus:ring-accent bg-gray-100 border border-gray-800 w-full" required>
+                        <button type="submit" class="px-3 py-1.5 rounded-r-lg bg-accent text-white text-xs font-semibold hover:bg-indigo-600 transition duration-150">
+                            <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- Mobile Menu Toggling Logic (Simplified) ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Mock Tab Interaction for Floating Card ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            
+            // Simple mock interaction: highlight the clicked tab
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-accent', 'text-white');
+                        btn.classList.add('text-gray-400');
+                    });
+                    button.classList.add('active', 'bg-accent', 'text-white');
+                    button.classList.remove('text-gray-400');
+                });
+            });
+            // Initial activation for the first tab
+            const initialTab = document.getElementById('tab-design');
+            if (initialTab) {
+                initialTab.classList.add('active', 'bg-accent', 'text-white');
+                initialTab.classList.remove('text-gray-400');
+            }
+        });
+    </script>
+</body>
+</html>
